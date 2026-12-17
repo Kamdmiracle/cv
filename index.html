@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orji Kamdilichukwu Miracle — Web Developer | IT Officer | Full Stack Developer</title>
+  <meta
+    name="description"
+    content="CV of Orji Kamdilichukwu Miracle — Web Developer, IT Officer, and Full Stack Developer based in Lagos, Nigeria."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --pill-bg: #f1f5f9;
+      --pill-text: #1e293b;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #162033;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.1);
+      --accent-border: rgba(45, 212, 191, 0.28);
+      --pill-bg: #1e293b;
+      --pill-text: #e2e8f0;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top utility navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-subtle);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #042f2e;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Main CV sheet */
+    .page {
+      max-width: 960px;
+      margin: 2rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 3rem 3.25rem;
+    }
+
+    /* Header */
+    .cv-header {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .name {
+      margin: 0;
+      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .headline {
+      margin: 0.5rem 0 0;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .contact-list {
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .contact-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .contact-item a {
+      transition: color 0.15s ease;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .copy-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-left: 0.15rem;
+      padding: 0.12rem 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--pill-bg);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-trigger:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    /* Sections */
+    .section {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-title {
+      margin: 0 0 1.15rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Summary */
+    .summary-text {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      padding: 1rem 1.1rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .skill-category {
+      margin: 0 0 0.6rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .skill-tag {
+      font-size: 0.78rem;
+      line-height: 1.35;
+      padding: 0.24rem 0.56rem;
+      border-radius: 6px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--border);
+    }
+
+    /* Experience */
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .role-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .role-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .role-period {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .role-org {
+      margin: 0 0 1.1rem;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .track {
+      margin-top: 1.15rem;
+    }
+
+    .track:first-of-type {
+      margin-top: 0;
+    }
+
+    .track-title {
+      margin: 0 0 0.55rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .track-title::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 1.15rem;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.62;
+    }
+
+    .bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0.15rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Bottom two-column row for Education & Languages */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2rem;
+    }
+
+    .edu-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .edu-degree {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .edu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .edu-years {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .lang-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .lang-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .lang-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lang-level {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .page-footer {
+      margin-top: 1.25rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .sheet {
+        padding: 1.75rem 1.35rem;
+      }
+
+      .skills-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .topbar-inner {
+        justify-content: flex-end;
+      }
+    }
+
+    /* Print / Save PDF styling */
+    @media print {
+      @page {
+        margin: 0.55in;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+
+      .topbar,
+      .copy-trigger,
+      .page-footer {
+        display: none !important;
+      }
+
+      .page {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .sheet {
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        background: #ffffff !important;
+      }
+
+      .cv-header {
+        padding-bottom: 1rem;
+      }
+
+      .section {
+        padding: 1rem 0;
+        border-color: #d4d4d8;
+      }
+
+      .skill-card,
+      .lang-item {
+        background: #ffffff !important;
+        border-color: #d4d4d8;
+        padding: 0.55rem 0.7rem;
+        break-inside: avoid;
+      }
+
+      .skill-tag {
+        background: #f4f4f5 !important;
+        color: #18181b !important;
+        border-color: #e4e4e7;
+      }
+
+      .role-period {
+        background: transparent !important;
+        border-color: #d4d4d8;
+        color: #0f766e !important;
+      }
+
+      .role,
+      .track {
+        break-inside: avoid;
+      }
+
+      a[href^="http"]::after {
+        content: "";
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" aria-label="Page navigation and actions">
+    <div class="topbar-inner">
+      <nav class="nav-links" aria-label="CV sections">
+        <a href="#summary">Summary</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#languages">Languages</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button class="btn btn-primary" type="button" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          Print / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <article class="sheet">
+      <!-- Header -->
+      <header class="cv-header">
+        <h1 class="name">ORJI KAMDILICHUKWU MIRACLE</h1>
+        <p class="headline">Web Developer &nbsp;|&nbsp; IT Officer &nbsp;|&nbsp; Full Stack Developer</p>
+        <ul class="contact-list" aria-label="Contact information">
+          <li class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Lagos, Nigeria</span>
+          </li>
+          <li class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <a href="tel:+2349150697816">+234 915 069 7816</a>
+          </li>
+          <li class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <a href="mailto:orjimiracle3@gmail.com">orjimiracle3@gmail.com</a>
+            <button class="copy-trigger" id="copyEmail" type="button" aria-label="Copy email address">Copy</button>
+          </li>
+          <li class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            <a href="https://linkedin.com/in/kamdi" target="_blank" rel="noopener noreferrer">linkedin.com/in/kamdi</a>
+          </li>
+        </ul>
+      </header>
+
+      <!-- Professional Summary -->
+      <section class="section" id="summary" aria-labelledby="summary-heading">
+        <h2 class="section-title" id="summary-heading">Professional Summary</h2>
+        <p class="summary-text">
+          Web Developer and IT Officer with 3+ years of experience building websites and web applications,
+          developing custom automation systems and managing IT infrastructure. Proficient in React, Next.js,
+          Node.js, Express, PHP, WordPress, MySQL and PostgreSQL, with hands-on experience in systems
+          administration, network management, DNS and email infrastructure, and cybersecurity. Delivered a
+          redeveloped corporate website, an e-commerce store, a production-deployed Next.js application and a
+          custom webhook-based automation platform integrating HubSpot, ClickUp, Brevo, Twilio and Google Sheets.
+          Founder of Craigia Network Ltd, an IT services company.
+        </p>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="section" id="skills" aria-labelledby="skills-heading">
+        <h2 class="section-title" id="skills-heading">Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3 class="skill-category">Programming Languages</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">JavaScript (ES6+)</span>
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">PHP</span>
+              <span class="skill-tag">Bash</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">Frontend</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">Next.js</span>
+              <span class="skill-tag">Tailwind CSS</span>
+              <span class="skill-tag">Responsive Design</span>
+              <span class="skill-tag">Cross-Browser Compatibility</span>
+              <span class="skill-tag">Static Site Generation</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">Backend and Databases</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Express</span>
+              <span class="skill-tag">PHP</span>
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">PostgreSQL</span>
+              <span class="skill-tag">RESTful APIs</span>
+              <span class="skill-tag">Webhooks</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">CMS and E-commerce</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">WordPress</span>
+              <span class="skill-tag">WooCommerce</span>
+              <span class="skill-tag">Pagelayer</span>
+              <span class="skill-tag">Fluent Forms</span>
+              <span class="skill-tag">Formspree</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">DevOps and Tools</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">Netlify</span>
+              <span class="skill-tag">cPanel</span>
+              <span class="skill-tag">Web Hosting</span>
+              <span class="skill-tag">Git-Based Deployment</span>
+              <span class="skill-tag">AWS</span>
+              <span class="skill-tag">Google Cloud</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">IT Infrastructure</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Systems Administration</span>
+              <span class="skill-tag">Network Management</span>
+              <span class="skill-tag">Network Troubleshooting</span>
+              <span class="skill-tag">Technical Support</span>
+              <span class="skill-tag">Cybersecurity</span>
+              <span class="skill-tag">DNS Management</span>
+              <span class="skill-tag">SPF</span>
+              <span class="skill-tag">DKIM</span>
+              <span class="skill-tag">DMARC</span>
+              <span class="skill-tag">Multi-Factor Authentication</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">Integrations and Automation</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">HubSpot</span>
+              <span class="skill-tag">ClickUp</span>
+              <span class="skill-tag">Brevo</span>
+              <span class="skill-tag">Twilio</span>
+              <span class="skill-tag">Google Sheets</span>
+              <span class="skill-tag">Google Drive</span>
+              <span class="skill-tag">Workflow Automation</span>
+              <span class="skill-tag">Third-Party API Integration</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-category">Analytics and SEO</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Google Analytics (GA4)</span>
+              <span class="skill-tag">Google Search Console</span>
+              <span class="skill-tag">Google Site Kit</span>
+              <span class="skill-tag">MonsterInsights</span>
+              <span class="skill-tag">Technical SEO</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Professional Experience -->
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <h2 class="section-title" id="experience-heading">Professional Experience</h2>
+        <div class="experience-list">
+          <div class="role">
+            <div class="role-header">
+              <h3 class="role-title">Web Developer and IT Officer</h3>
+              <span class="role-period">June 2024 – September 2026</span>
+            </div>
+            <p class="role-org">Cloud Energy Photoelectric Ltd, Lagos, Nigeria</p>
+
+            <div class="track">
+              <h4 class="track-title">Web Development</h4>
+              <ul class="bullets">
+                <li>Rebuilt the corporate website using WordPress, Pagelayer, HTML and CSS, redesigning product detail pages and implementing an SEO-driven site structure, improved navigation and mobile-responsive layouts.</li>
+                <li>Developed and published product pages for batteries, inverters, solar panels, fans, freezers, bulbs, air conditioners and e-mobility products, including a reusable product detail template.</li>
+                <li>Independently developed and deployed the CloudRide marketing website with Next.js, React, Tailwind CSS and static site generation on Netlify, with Git-based deployment, a custom domain, responsive navigation, dynamic QR codes and app-download sections.</li>
+                <li>Implemented SSR safety handling and hydration mismatch prevention for browser-dependent utilities in the CloudRide application.</li>
+                <li>Managed the WooCommerce e-shop, including product listings, analytics monitoring and payment integration planning.</li>
+                <li>Built the Store Locator and a dedicated partner event page.</li>
+                <li>Migrated customer, partner and enquiry forms from Google Forms to Fluent Forms with email notifications and submission routing to internal teams.</li>
+                <li>Prepared a website redesign proposal, UI/UX design proposal and project plan covering the Discovery and Wireframes phases.</li>
+              </ul>
+            </div>
+
+            <div class="track">
+              <h4 class="track-title">Automation and Systems</h4>
+              <ul class="bullets">
+                <li>Built custom automation infrastructure with a Node.js and Express webhook server, replacing Zapier across Customer Service, Finance and Accounting, Logistics and Delivery, and Installation pipelines.</li>
+                <li>Integrated HubSpot, ClickUp, Brevo, Twilio, Google Drive and Google Sheets through modular, custom-coded workflows.</li>
+                <li>Migrated website analytics from MonsterInsights to Google Site Kit and maintained Google Analytics and Search Console tracking after site and template changes.</li>
+              </ul>
+            </div>
+
+            <div class="track">
+              <h4 class="track-title">IT Operations</h4>
+              <ul class="bullets">
+                <li>Managed IT infrastructure and technical support for 50+ employees, covering systems administration, network troubleshooting and cybersecurity.</li>
+                <li>Administered domain and DNS records and email infrastructure through cPanel, including shared mailboxes, MFA status and SPF, DKIM and DMARC configuration.</li>
+                <li>Maintained website plugins, integrations, forms and hosting, tested pages across devices, and supported marketing with technical requirements.</li>
+                <li>Documented systems and completed structured IT and web development handover to successors.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="role">
+            <div class="role-header">
+              <h3 class="role-title">Freelance Web Developer</h3>
+              <span class="role-period">2021 – 2023</span>
+            </div>
+            <p class="role-org">Independent Contractor, Nigeria</p>
+            <ul class="bullets">
+              <li>Designed and developed 20+ custom websites for clients using HTML, CSS, JavaScript and PHP.</li>
+              <li>Built responsive web applications with React.</li>
+              <li>Managed web hosting and deployment for 15+ client projects through cPanel and other hosting platforms.</li>
+              <li>Provided ongoing maintenance and support, and improved client web traffic through SEO and performance optimisation.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education & Languages -->
+      <section class="section" aria-label="Education and Languages">
+        <div class="bottom-grid">
+          <div id="education">
+            <h2 class="section-title">Education</h2>
+            <div class="edu-item">
+              <h3 class="edu-degree">B.Sc. Pure and Industrial Chemistry</h3>
+              <div class="edu-meta">
+                <span>University of Nigeria, Nsukka</span>
+                <span class="edu-years">2018 – 2023</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="languages">
+            <h2 class="section-title">Languages</h2>
+            <ul class="lang-list">
+              <li class="lang-item">
+                <span class="lang-name">English</span>
+                <span class="lang-level">Expert</span>
+              </li>
+              <li class="lang-item">
+                <span class="lang-name">Igbo</span>
+                <span class="lang-level">Native</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <footer class="page-footer">
+      Orji Kamdilichukwu Miracle &middot; Curriculum Vitae
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      const label = document.getElementById("themeLabel");
+      const icon = document.getElementById("themeIcon");
+
+      const sunPath =
+        '<circle cx="12" cy="12" r="5"></circle>' +
+        '<line x1="12" y1="1" x2="12" y2="3"></line>' +
+        '<line x1="12" y1="21" x2="12" y2="23"></line>' +
+        '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>' +
+        '<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>' +
+        '<line x1="1" y1="12" x2="3" y2="12"></line>' +
+        '<line x1="21" y1="12" x2="23" y2="12"></line>' +
+        '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>' +
+        '<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+
+      const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.setAttribute("data-theme", "dark");
+          label.textContent = "Light";
+          icon.innerHTML = sunPath;
+        } else {
+          root.removeAttribute("data-theme");
+          label.textContent = "Dark";
+          icon.innerHTML = moonPath;
+        }
+      }
+
+      const stored = localStorage.getItem("cv-theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(stored || (prefersDark ? "dark" : "light"));
+
+      toggle.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("cv-theme", next);
+        applyTheme(next);
+      });
+
+      const copyBtn = document.getElementById("copyEmail");
+      copyBtn.addEventListener("click", function () {
+        const email = "orjimiracle3@gmail.com";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            copyBtn.textContent = "Copied!";
+            setTimeout(function () {
+              copyBtn.textContent = "Copy";
+            }, 1800);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
